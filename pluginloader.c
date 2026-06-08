@@ -5,19 +5,20 @@
 
 #include "pluginloader.h"
 
-PluginsLoaded LoadPluginsFromDirectory(LPCWSTR directoryPath)
+void LoadPluginsFromDirectory(LPCWSTR directoryPath, PluginList *plugins)
 {
 	HANDLE hFind;
 	WIN32_FIND_DATAW findData;
 	WCHAR searchPath[MAX_PATH];
-	PluginsLoaded plugins = {0};	
+
+	plugins->count = 0;
 
 	wsprintfW(searchPath, L"%s\\*.dll", directoryPath);
 
 	hFind = FindFirstFileW(searchPath, &findData);
 
 	if(hFind == INVALID_HANDLE_VALUE)
-		return plugins;
+		return;
 
 	do
 	{
@@ -29,12 +30,10 @@ PluginsLoaded LoadPluginsFromDirectory(LPCWSTR directoryPath)
 		
 		HMODULE hMod = LoadLibraryW(fullDllPath);
 
-		if(hMod && plugins.count < 128)
-			plugins.hModules[plugins.count++] = hMod;
+		if(hMod && plugins->count < 128)
+			plugins->hModules[plugins->count++] = hMod;
 	}
 	while(FindNextFileW(hFind, &findData));
 
 	FindClose(hFind);
-
-	return plugins;
 }

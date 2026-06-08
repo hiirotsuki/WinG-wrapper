@@ -6,8 +6,8 @@ typedef struct
 	HMODULE hModules[128];
 	int count;
 }
-PluginsLoaded;
+PluginList;
 
-PluginsLoaded LoadPluginsFromDirectory(LPCWSTR directoryPath);
+void LoadPluginsFromDirectory(LPCWSTR directoryPath, PluginList *plugins);
 
 #endif

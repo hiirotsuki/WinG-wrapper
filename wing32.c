@@ -115,13 +115,15 @@ BOOL WINAPI WinGStretchBlt(HDC hdcDest, int nXOriginDest, int nYOriginDest, int 
 	return result;
 }
 
+static PluginList g_plugins;
+
 BOOL WINAPI DllMainCRTStartup(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
 {
 	switch(fdwReason)
 	{
 		case DLL_PROCESS_ATTACH:
 		{
-			(void)LoadPluginsFromDirectory(L"plugins");
+			LoadPluginsFromDirectory(L"plugins", &g_plugins);
 			break;
 		}
 
